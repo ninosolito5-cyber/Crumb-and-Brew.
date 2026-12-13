@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crumb &amp; Brew – Cakes, Boba &amp; Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#FFF8FB;--surface:#FFFFFF;--text:#2A1838;--muted:#6B5880;--line:#EBDDF0;
+  --accent:#C9356B;--accent2:#6B46C1;--btn:#C9356B;--btn-text:#FFFFFF;--mint:#D3EFDD;--shadow:rgba(107,70,193,.16);
+  --display:'Bagel Fat One','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17101F;--surface:#241A31;--text:#F7EFFB;--muted:#BBAACB;--line:#3A2C4C;
+  --accent:#FF86AE;--accent2:#B9A0FF;--btn:#FF86AE;--btn-text:#2A1838;--mint:#1F3A2E;--shadow:rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17101F;--surface:#241A31;--text:#F7EFFB;--muted:#BBAACB;--line:#3A2C4C;
+  --accent:#FF86AE;--accent2:#B9A0FF;--btn:#FF86AE;--btn-text:#2A1838;--mint:#1F3A2E;--shadow:rgba(0,0,0,.45);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);transition:background .5s,color .5s;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+.narrow{width:min(960px,100% - 2rem)}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line);transition:background .5s,border-color .5s}
+.bar{display:flex;align-items:center;gap:.6rem;height:68px}
+.logo{font-family:var(--display);font-size:1.3rem;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.45rem;white-space:nowrap}
+.logo i{font-style:normal;display:inline-block;animation:wob 3.5s ease-in-out infinite}
+.logo b{color:var(--accent);font-weight:400}
+nav{display:flex;gap:1.6rem;margin-right:.8rem}
+nav a{text-decoration:none;font-weight:500;position:relative;padding:.3rem 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a:hover::after{transform:scaleX(1)}
+.sw{all:unset;cursor:pointer;width:58px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .4s}
+.sw:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.sw span{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:14px;box-shadow:0 2px 6px var(--shadow);transition:transform .45s cubic-bezier(.5,1.6,.4,1)}
+.sw[aria-checked="true"] span{transform:translateX(26px) rotate(360deg)}
+.ib{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;font-size:1.35rem;position:relative;flex:none;border-radius:50%;transition:transform .25s}
+.ib:hover{transform:scale(1.12)}
+.ib:focus-visible{outline:3px solid var(--accent2)}
+.burger{display:none}
+.bd{position:absolute;top:0;right:-2px;min-width:20px;height:20px;border-radius:99px;background:var(--btn);color:var(--btn-text);font:700 .72rem/20px var(--body);text-align:center;padding:0 5px}
+.bd.bump{animation:bump .5s}
+
+.btn{display:inline-block;text-decoration:none;font:700 1rem var(--body);padding:.85rem 1.6rem;border-radius:99px;background:var(--btn);color:var(--btn-text);border:2px solid var(--btn);cursor:pointer;transition:transform .25s,box-shadow .25s,opacity .3s;text-align:center}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 22px var(--shadow)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.view.show{animation:vin .5s both}
+
+.hero{padding:clamp(2rem,6vw,5rem) 0 3rem;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.9rem);letter-spacing:-.01em}
+.hero h1 span{display:block;opacity:0;transform:translateY(34px) rotate(-2deg);animation:rise .8s cubic-bezier(.2,.9,.3,1.2) forwards}
+.hero h1 span:nth-child(2){animation-delay:.18s;color:var(--accent2)}
+.hero p{max-width:32rem;color:var(--muted);font-size:1.1rem;margin:1.2rem 0 1.8rem;opacity:0;animation:rise .8s .4s forwards}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap;opacity:0;animation:rise .8s .55s forwards}
+.art{position:relative;display:grid;place-items:center}
+.art svg{width:min(100%,430px);height:auto;overflow:visible}
+.cake{animation:float 4.5s ease-in-out infinite;transform-origin:50% 90%}
+.steam path{stroke-dasharray:60;animation:steam 3s ease-in-out infinite;opacity:.7}
+.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
+.spr{position:absolute;font-size:1.6rem;animation:drift 6s ease-in-out infinite}
+.spr:nth-of-type(1){top:6%;left:8%}.spr:nth-of-type(2){top:18%;right:4%;animation-delay:1.2s}.spr:nth-of-type(3){bottom:12%;left:2%;animation-delay:2.4s}
+
+.ribbon{background:var(--accent2);color:#fff;overflow:hidden;white-space:nowrap;padding:.7rem 0;font-weight:700;transform:rotate(-1deg);margin:0 -1rem}
+:root[data-theme="dark"] .ribbon{color:#241A31}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ribbon{color:#241A31}}
+.ribbon div{display:inline-block;animation:slide 26s linear infinite}
+.ribbon span{margin:0 1.4rem}
+
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.head h2,.page h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.head p{margin:.4rem 0 0;color:var(--muted);max-width:30rem}
+.tabs{display:flex;gap:.5rem;background:var(--surface);border:1px solid var(--line);padding:.35rem;border-radius:99px}
+.tabs button{all:unset;cursor:pointer;padding:.55rem 1.1rem;border-radius:99px;font-weight:700;transition:background .3s,color .3s,transform .2s}
+.tabs button:hover{transform:scale(1.05)}
+.tabs button:focus-visible{outline:3px solid var(--accent2)}
+.tabs button[aria-pressed="true"]{background:var(--btn);color:var(--btn-text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem;opacity:0;animation:pop .55s calc(var(--i)*60ms) cubic-bezier(.2,.9,.3,1.3) forwards;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s,background .5s,border-color .5s}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 18px 34px var(--shadow)}
+.pic{height:158px;border-radius:20px;display:grid;place-items:center;background:hsl(var(--h) 85% 78% / .38);overflow:hidden;position:relative}
+.pic svg{height:124px;width:auto;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.card:hover .pic svg,.card:hover .pic img{transform:scale(1.09) rotate(-2deg)}
+.card h3{font-size:1.25rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.price{font-weight:700;font-size:1.15rem}
+.price small{font-weight:400;color:var(--muted);font-size:.8rem}
+.tag{font-size:.8rem;font-weight:700;padding:.2rem .7rem;border-radius:99px;background:var(--mint);color:var(--text)}
+.add{width:100%;padding:.65rem 1rem}
+.add.done{background:var(--accent2);border-color:var(--accent2);color:#fff}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 2.5rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{color:var(--text);font-family:var(--display);font-weight:400;font-size:1.2rem}
+
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(20,10,30,.5);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;z-index:70}
+.ov.open{opacity:1;visibility:visible;transition:opacity .4s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:80;display:flex;flex-direction:column;padding:calc(1rem + env(safe-area-inset-top,0px)) 1.2rem calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1),visibility 0s .45s;box-shadow:-10px 0 40px var(--shadow)}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.dh h3{font-size:1.6rem}
+.dl{flex:1;overflow:auto}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--line);animation:pop .4s both}
+.ln small{display:block;color:var(--muted)}
+.q{display:flex;align-items:center;gap:.5rem;flex:none}
+.q button{all:unset;cursor:pointer;width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;transition:transform .2s,background .2s}
+.q button:hover{transform:scale(1.15);background:var(--mint)}
+.q button:focus-visible{outline:3px solid var(--accent2)}
+.q span{min-width:1.2rem;text-align:center;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:2.5rem 1rem}
+.tot{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:700;padding:1rem 0}
+.drawer .btn{width:100%}
+
+/* checkout + ticket */
+.page{padding:2rem 0 4rem}
+.back{all:unset;cursor:pointer;font-weight:700;color:var(--accent2);margin-bottom:1rem;display:inline-block}
+.back:hover{text-decoration:underline}
+.back:focus-visible{outline:3px solid var(--accent2)}
+.co{display:grid;grid-template-columns:1.2fr 1fr;gap:1.4rem;margin-top:1.5rem;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:1.4rem;transition:background .5s}
+.panel h3{margin-bottom:.6rem;font-size:1.3rem}
+label{display:block;font-weight:700;margin-bottom:1rem}
+input,textarea,select{display:block;width:100%;margin-top:.35rem;padding:.8rem 1rem;font:400 16px var(--body);color:var(--text);background:var(--bg);border:2px solid var(--line);border-radius:14px;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent2);box-shadow:0 0 0 4px var(--shadow)}
+textarea{resize:vertical}
+.pay{color:var(--muted);font-size:.95rem;margin:0 0 1rem}
+.steps{padding-left:1.2rem;color:var(--muted);margin:1rem 0 1.8rem}
+.steps li{margin:.25rem 0}
+.tk{--paper:#FFFDF7;--ink:#2A1838;background:var(--paper);color:var(--ink);max-width:420px;margin:0 auto;padding:1.6rem 1.5rem 1.2rem;border-radius:14px 14px 0 0;position:relative;box-shadow:0 18px 40px var(--shadow);animation:drop .8s cubic-bezier(.2,.9,.3,1.2) both}
+.tk::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/10px 10px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/10px 10px}
+.tk h3{text-align:center;font-size:1.6rem}
+.tk .no{text-align:center;color:#6B5880;font-size:.9rem;margin:.2rem 0 1rem}
+.tk hr{border:0;border-top:2px dashed #D9C9E4;margin:.9rem 0}
+.tk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem}
+.tk dt{color:#6B5880}.tk dd{margin:0;font-weight:500;word-break:break-word}
+.tk .it{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+.tk .gt{display:flex;justify-content:space-between;font-weight:700;font-size:1.25rem}
+.tk .fn{text-align:center;color:#6B5880;font-size:.85rem;margin:.8rem 0 0}
+.tkb{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:2.2rem}
+.toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:.7rem 1.2rem;border-radius:99px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.3,1.5,.5,1);z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.lnk{all:unset;cursor:pointer;text-decoration:underline;color:var(--muted);font-size:.9rem}
+.lnk:focus-visible{outline:3px solid var(--accent2)}
+.ho{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem;animation:pop .45s calc(var(--i)*60ms) both}
+.ho small{display:block;color:var(--muted)}
+.btn.sm{padding:.5rem 1rem;font-size:.9rem}
+.btn.danger{background:#C62828;border-color:#C62828;color:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+input[type=color]{padding:.2rem;height:46px;cursor:pointer}
+input[type=file]{padding:.6rem}
+label.chk{display:flex;gap:.6rem;align-items:center;font-weight:500}
+.chk input{width:auto;margin:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.2rem 0}
+.mh .pay{margin:0;flex:1;min-width:220px}
+.mp{margin-top:1.4rem}
+.mrow{display:flex;gap:.6rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mrow-thumb{width:48px;height:48px;border-radius:12px;overflow:hidden;flex:none;background:var(--bg);display:grid;place-items:center;border:1px solid var(--line)}
+.mrow-thumb img{width:100%;height:100%;object-fit:cover}
+.mrow-thumb svg{width:38px;height:38px}
+.mrow-fields{flex:1;min-width:190px;display:flex;flex-direction:column;gap:.35rem}
+.mrow-fields input[type="text"]{margin:0;padding:.45rem .65rem;font-weight:700;font-size:.95rem}
+.mrow-fields input[type="url"]{margin:0;padding:.4rem .65rem;font-size:.82rem;color:var(--muted)}
+.mrow-controls{display:flex;gap:.5rem;align-items:center}
+.mrow-controls input[type="number"]{width:92px;margin:0;padding:.45rem .6rem}
+
+/* Status pills & Manager tabs */
+.pill{display:inline-block;font-size:.75rem;font-weight:700;padding:.18rem .65rem;border-radius:99px;text-transform:capitalize;margin-left:.4rem}
+.pill-pending{background:#FFF3CD;color:#856404}
+.pill-confirmed{background:#D1ECF1;color:#0C5460}
+.pill-delivering{background:#E2D9F3;color:#4A2E85}
+.pill-completed{background:#D4EDDA;color:#155724}
+.db-badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;padding:.32rem .85rem;border-radius:99px;background:var(--mint);color:var(--text)}
+.m-tabs{display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.m-tabs button{all:unset;cursor:pointer;padding:.65rem 1.2rem;border-radius:99px;font-weight:700;background:var(--surface);border:1px solid var(--line);transition:all .25s}
+.m-tabs button[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.ord-card{border:1px solid var(--line);border-radius:20px;padding:1.1rem;margin-bottom:.9rem;background:var(--bg)}
+.ord-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+.ord-items{font-size:.92rem;color:var(--text);padding:.5rem 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin:.5rem 0}
+.ord-actions{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:.6rem}
+.ord-actions select{width:auto;margin:0;padding:.45rem .8rem;font-size:.9rem}
+
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (max-width:520px){.fg{grid-template-columns:1fr}.ho{flex-direction:column;align-items:flex-start}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.card{padding:.65rem;border-radius:20px;gap:.45rem}.card:hover{transform:none}.pic{height:118px;border-radius:14px}.pic svg{height:94px}.card h3{font-size:1rem}.card p{font-size:.8rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card .row{flex-wrap:wrap;gap:.25rem}.price{font-size:1rem}.price small{display:block}.tag{display:none}.add{padding:.5rem .4rem;font-size:.85rem}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes vin{from{opacity:0;transform:translateY(20px)}}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-3deg)}}
+@keyframes bump{40%{transform:scale(1.6)}}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes steam{0%{stroke-dashoffset:60;opacity:0}40%{opacity:.8}100%{stroke-dashoffset:-60;opacity:0}}
+@keyframes drift{50%{transform:translateY(-16px) rotate(18deg)}}
+@keyframes wob{50%{transform:rotate(10deg) scale(1.1)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+@media (max-width:820px){
+  .hero .wrap,.co{grid-template-columns:1fr}
+  .art{order:-1;max-width:300px;margin-inline:auto}
+  .burger{display:grid}
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;gap:0;margin:0;padding:0 1rem;max-height:0;overflow:hidden;border-bottom:1px solid transparent;transition:max-height .45s,border-color .3s}
+  nav.open{max-height:200px;border-color:var(--line)}
+  nav a{padding:1rem 0;border-top:1px solid var(--line)}
+  .tabs{width:100%}.tabs button{flex:1;text-align:center}
+}
+@media (max-width:380px){.logo{font-size:1.1rem}.logo i{display:none}.bar{gap:.3rem}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" data-go="home" aria-label="Crumb and Brew home"><i>🧁</i>Crumb <b>&amp;</b> Brew</a>
+    <nav id="nav" aria-label="Main"><a href="#menu" data-go="home">Menu</a><a href="#top" data-go="history">My orders</a><a href="#visit">Visit</a></nav>
+    <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Dark mode"><span id="knob">☀️</span></button>
+    <button class="ib" id="cartb" aria-label="Open your order">🛒<span class="bd" id="bd" hidden>0</span></button>
+    <button class="ib burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div id="home" class="view">
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1><span>Cake for the sweet side.</span><span>Brew for the rest.</span></h1>
+      <p>Handmade cakes, bubble tea and coffee, baked and poured fresh every morning.</p>
+      <div class="cta"><a class="btn" href="#menu">See the menu</a><button class="btn ghost" id="heroCart">Your order</button></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <span class="spr">✨</span><span class="spr">🍓</span><span class="spr">⭐</span>
+      <svg viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="200" cy="340" rx="170" ry="20" fill="#6B46C1" opacity=".18"/>
+        <g class="cake">
+          <rect x="70" y="250" width="200" height="70" rx="18" fill="#8B5E3C"/>
+          <rect x="82" y="196" width="176" height="64" rx="16" fill="#F5A3C0"/>
+          <rect x="96" y="146" width="148" height="58" rx="16" fill="#C9B5FF"/>
+          <path d="M92 146h156v14c-10 16-16-4-26 12s-18-6-30 10-20-8-32 8-22-8-34 6-20-6-34-14z" fill="#FFFFFF"/>
+          <circle cx="170" cy="118" r="20" fill="#E0314F"/>
+          <path d="M170 98c4-14 14-20 24-22" stroke="#3B8F5A" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="164" cy="112" r="5" fill="#fff" opacity=".6"/>
+        </g>
+        <g transform="translate(262 238)">
+          <g class="steam" fill="none" stroke="#8B7AA8" stroke-width="5" stroke-linecap="round"><path d="M22 -6c-10-14 10-22 0-38"/><path d="M48 -6c-10-14 10-22 0-38"/><path d="M74 -6c-10-14 10-22 0-38"/></g>
+          <path d="M0 0h96v46c0 34-22 52-48 52S0 80 0 46z" fill="#FFFFFF" stroke="#6B46C1" stroke-width="6"/>
+          <path d="M96 18h14c14 0 14 34 0 34H92" fill="none" stroke="#6B46C1" stroke-width="6"/>
+          <path d="M6 14h84v14c-12 8-24-6-42 2s-30-6-42-2z" fill="#B9794F"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+<div class="ribbon" aria-hidden="true"><div id="rib"></div></div>
+<section id="menu">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>The menu</h2><p>Whole cakes baked daily, drinks made to order. Prices in pesos.</p></div>
+      <div class="tabs" role="group" aria-label="Filter menu">
+        <button aria-pressed="true" data-f="all">All</button>
+        <button aria-pressed="false" data-f="cake">Cakes</button>
+        <button aria-pressed="false" data-f="drink">Drinks</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="checkout" class="view page" hidden>
+  <div class="wrap narrow">
+    <button class="back" data-go="home">← Back to menu</button>
+    <h2>Checkout</h2>
+    <div class="co">
+      <form id="f" class="panel">
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <label>Phone number<input name="phone" id="phone" type="tel" required inputmode="tel" autocomplete="tel"></label>
+        <label>Delivery address<textarea name="addr" required rows="3" autocomplete="street-address"></textarea></label>
+        <label>Notes (optional)<textarea name="notes" rows="2"></textarea></label>
+        <p class="pay">Payment: cash on delivery.</p>
+        <button class="btn" id="submitOrderBtn" type="submit">Create my ticket</button>
+      </form>
+      <div class="panel"><h3>Your order</h3><div id="sum"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="ticketView" class="view page" hidden>
+  <div class="wrap narrow">
+    <button class="back" id="tback" data-go="home">← Back to menu</button>
+    <h2 id="tth">Your ticket is ready</h2>
+    <ol class="steps"><li>Your order has been sent directly to our kitchen database.</li><li>Copy the ticket or send it to us on Messenger for faster confirmation.</li></ol>
+    <div class="tk" id="tk"></div>
+    <div class="tkb">
+      <button class="btn" id="copy">Copy ticket</button>
+      <a class="btn ghost" id="msg" target="_blank" rel="noopener" hidden>Open Messenger</a>
+      <button class="btn ghost" id="again">Start a new order</button>
+    </div>
+  </div>
+</div>
+
+<div id="history" class="view page" hidden>
+  <div class="wrap narrow">
+    <button class="back" data-go="home">← Back to menu</button>
+    <h2>My orders</h2>
+    <p class="pay">Your past orders are saved on this device. Open one to see its ticket again.</p>
+    <div id="hl"></div>
+    <button class="btn ghost sm" id="clearh" hidden>Clear history</button>
+  </div>
+</div>
+
+<div id="manager" class="view page" hidden>
+  <div class="wrap narrow">
+    <button class="back" data-go="home">← Back to menu</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem">
+      <h2>Web manager</h2>
+      <span class="db-badge" id="dbStatusBadge">🟢 Connected to Firebase (crumb-and-brew)</span>
+    </div>
+
+    <form id="gf" class="panel" style="max-width:440px;margin-top:1.5rem">
+      <h3>Owner Sign In</h3>
+      <p class="pay">Sign in with your Firebase Authentication owner email and password to manage live menu items and incoming customer orders.</p>
+      <label>Owner email<input id="em" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Password<input id="pk" type="password" autocomplete="current-password" placeholder="••••••••" required></label>
+      <button class="btn" id="loginBtn" type="submit">Unlock</button>
+    </form>
+
+    <div id="mpanel" hidden>
+      <div class="mh">
+        <p class="pay" id="ownerLabel">Signed in — all edits sync live for every customer.</p>
+        <button class="btn ghost sm" id="lock">Sign Out</button>
+      </div>
+
+      <div class="m-tabs" role="group" aria-label="Manager sections">
+        <button type="button" id="tabMenu" aria-pressed="true">Menu Manager</button>
+        <button type="button" id="tabOrders" aria-pressed="false">Incoming Orders (<span id="ordCount">0</span>)</button>
+      </div>
+
+      <!-- Menu Manager Section -->
+      <div id="secMenu">
+        <form id="af" class="panel">
+          <h3>Add to the menu</h3>
+          <div class="fg">
+            <label>Type<select name="type" id="ty"><option value="cake">Cake</option><option value="drink">Drink</option></select></label>
+            <label>Name<input name="n" required maxlength="40" placeholder="e.g. Pistachio Cheesecake"></label>
+            <label>Price (₱)<input name="p" type="number" min="0" step="1" required inputmode="numeric" placeholder="680"></label>
+            <label>Size<input name="u" placeholder="8-inch or 16 oz" maxlength="20"></label>
+          </div>
+          <label>Description<textarea name="d" rows="2" maxlength="140" placeholder="Freshly baked every morning."></textarea></label>
+          <label>Tag (optional)<input name="g" placeholder="New" maxlength="16"></label>
+
+          <div class="fg">
+            <label>Photo URL (optional)<input type="url" name="imgUrl" placeholder="https://images.unsplash.com/..."></label>
+            <label>Or Upload Photo (replaces drawing)<input type="file" id="ph" accept="image/*"></label>
+          </div>
+
+          <p class="pay" style="font-size:.85rem;margin-bottom:.6rem">Fallback SVG appearance (used if no photo is set or if an image fails to load):</p>
+          <div class="fg" id="fc">
+            <label>Sponge color<input type="color" name="cs" value="#D9A066"></label>
+            <label>Frosting color<input type="color" name="cf" value="#FFE3EC"></label>
+            <label>Topping<select name="ct"><option value="">None</option><option value="straw">Strawberries</option><option value="choc">Chocolate curls</option><option value="mango">Fruit cubes</option><option value="matcha">Dusting</option><option value="red">Red crumbs</option><option value="ube">Dollops</option><option value="blue">Blueberries</option><option value="oreo">Cookies</option><option value="lemon">Lemon slices</option><option value="caramel">Caramel and biscuits</option><option value="pandan">Coconut shreds</option></select></label>
+          </div>
+          <div class="fg" id="fd" hidden>
+            <label>Drink color<input type="color" name="dc" value="#C9A8E6"></label>
+            <label>Garnish<select name="dg"><option value="">None</option><option value="lime">Calamansi slice</option><option value="flower">Flowers</option><option value="mango">Mango cube</option><option value="berry">Strawberry</option><option value="coco">Coconut strips</option></select></label>
+            <label class="chk"><input type="checkbox" name="pearl"> Add pearls</label>
+            <label class="chk"><input type="checkbox" name="ice" checked> Add ice</label>
+          </div>
+          <button class="btn" id="addBtn" type="submit">Add to menu</button>
+        </form>
+
+        <div class="panel mp">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.6rem;margin-bottom:.6rem">
+            <h3>Current menu</h3>
+            <button class="btn sm ghost" id="rs" type="button">Reset / Seed Default Menu</button>
+          </div>
+          <p class="pay" style="font-size:.88rem">Rename any item, edit its photo URL, or update prices directly below—changes go live immediately.</p>
+          <div id="ml"></div>
+        </div>
+      </div>
+
+      <!-- Incoming Orders Section -->
+      <div id="secOrders" class="panel" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem">
+          <h3>Customer Orders</h3>
+          <small style="color:var(--muted)">Live feed from Firestore</small>
+        </div>
+        <div id="adminOrdersList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="visit">
+  <div class="wrap">
+    <div><b>Crumb &amp; Brew</b><br>Open daily, 9am to 9pm</div>
+    <div>Order ahead for whole cakes.<br>© <span id="yr">2026</span> Crumb &amp; Brew<br><button class="lnk" data-go="manager">Owner login</button></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+  <div class="dh"><h3>Your order</h3><button class="ib" id="dx" aria-label="Close">✕</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="tot"><span>Total</span><span id="dt">₱0</span></div>
+  <button class="btn" id="dgo">Checkout</button>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  getStorage, ref, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+const MESSENGER_URL = ''; // Optional: e.g. 'https://m.me/yourpagename'
+
+const firebaseConfig = {
+  apiKey: "AIzaSyASZMD11s71ez097jznGMdRcSVquysnUys",
+  authDomain: "crumb-and-brew.firebaseapp.com",
+  projectId: "crumb-and-brew",
+  storageBucket: "crumb-and-brew.firebasestorage.app",
+  messagingSenderId: "280264585310",
+  appId: "1:280264585310:web:ecd64f216dc016dfe3c4cf",
+  measurementId: "G-F1DBJ9K221"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+const storage = getStorage(app);
+
+/* ---------- procedural SVG artwork (used as smart fallback & custom item generator) ---------- */
+const cake = c => `<svg viewBox="0 0 160 130" aria-hidden="true">
+<ellipse cx="80" cy="115" rx="66" ry="8" fill="#000" opacity=".12"/><ellipse cx="80" cy="112" rx="64" ry="7" fill="#fff" stroke="#0002"/>
+<rect x="30" y="86" width="100" height="26" rx="7" fill="${c.s}"/><rect x="30" y="79" width="100" height="8" rx="4" fill="${c.c}"/>
+<rect x="30" y="56" width="100" height="25" rx="7" fill="${c.s}"/><rect x="30" y="49" width="100" height="8" rx="4" fill="${c.c}"/>
+<rect x="30" y="34" width="100" height="17" rx="7" fill="${c.s}"/>
+<rect x="28" y="24" width="104" height="13" rx="6.5" fill="${c.f}"/>
+${[[36,18],[64,10],[92,22],[118,12]].map(([x,h])=>`<rect x="${x-5}" y="30" width="10" height="${h+6}" rx="5" fill="${c.f}"/>`).join('')}
+${T[c.t]||''}</svg>`;
+const sb=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-4c-9 0-14 7-11 14 3 7 8 11 11 14 3-3 8-7 11-14 3-7-2-14-11-14z" fill="#E0314F"/><path d="M-7-4q7-9 14 0-7-3-14 0z" fill="#3E9B4F"/><g fill="#FFE08A"><circle cx="-4" cy="5" r="1"/><circle cx="3" cy="3" r="1"/><circle cx="0" cy="10" r="1"/><circle cx="5" cy="9" r="1"/></g></g>`;
+const dust=[[42,22],[54,27],[66,21],[78,26],[90,22],[102,27],[114,22],[60,15],[84,16],[72,20],[96,17],[48,17],[108,16]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#4F7A2A"/>`).join('');
+const shreds=[[38,24],[48,20],[58,25],[68,19],[78,25],[88,20],[98,25],[108,20],[118,24],[53,15],[93,15]].map(([x,y],k)=>`<path d="M${x} ${y}q4-${6+k%3} 9-2"/>`).join('');
+const blue=[[46,18],[58,13],[70,18],[82,12],[94,18],[106,15],[64,6],[88,6]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#3F4DB8"/><circle cx="${x-2}" cy="${y-2}" r="1.7" fill="#9FB0FF" opacity=".8"/><circle cx="${x+1}" cy="${y+1}" r="1.2" fill="#1E2A78"/>`).join('');
+const lm=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="12" fill="#F2B705"/><circle r="10" fill="#FFE86B"/><path d="M0-9V9M-9 0H9M-6.4-6.4L6.4 6.4M6.4-6.4L-6.4 6.4" stroke="#FFF6B0" stroke-width="1.6"/></g>`;
+const bis=(r,x,y)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-13}" y="${y-8}" width="26" height="16" rx="3" fill="#C98A4B"/><g fill="#A8692F"><circle cx="${x-7}" cy="${y-2}" r="1.2"/><circle cx="${x}" cy="${y+3}" r="1.2"/><circle cx="${x+7}" cy="${y-3}" r="1.2"/></g></g>`;
+const T={
+ube:`<g fill="#7A4BB8"><ellipse cx="48" cy="19" rx="11" ry="8"/><ellipse cx="80" cy="16" rx="12" ry="9"/><ellipse cx="112" cy="19" rx="11" ry="8"/></g><g fill="#fff" opacity=".85"><rect x="44" y="13" width="5" height="2" rx="1"/><rect x="76" y="10" width="6" height="2" rx="1"/><rect x="108" y="14" width="5" height="2" rx="1"/></g>`,
+straw:sb(48,2,.8)+sb(80,0,.9)+sb(112,2,.8),
+choc:`<g fill="#7B4A2D" stroke="#2E1509"><rect x="40" y="10" width="28" height="9" rx="4.5" transform="rotate(-14 54 14)"/><rect x="74" y="8" width="30" height="9" rx="4.5" transform="rotate(10 89 12)"/><rect x="58" y="16" width="26" height="8" rx="4" transform="rotate(-4 71 20)"/></g><rect x="40" y="27" width="46" height="3" rx="1.5" fill="#fff" opacity=".25"/>`,
+mango:`<g fill="#FFB020"><rect x="38" y="8" width="20" height="17" rx="4" transform="rotate(-10 48 16)"/><rect x="68" y="5" width="22" height="19" rx="4" transform="rotate(8 79 14)"/><rect x="98" y="9" width="18" height="16" rx="4" transform="rotate(-6 107 17)"/></g><g fill="#fff" opacity=".4"><rect x="42" y="11" width="9" height="3" rx="1.5"/><rect x="73" y="9" width="10" height="3" rx="1.5"/><rect x="101" y="13" width="8" height="3" rx="1.5"/></g><path d="M60 22q-2-10 8-12-1 8-8 12z" fill="#3E9B4F"/>`,
+matcha:dust,
+red:`<g fill="#BE1E3C"><circle cx="66" cy="19" r="4.5"/><circle cx="76" cy="15" r="4"/><circle cx="86" cy="19" r="4.5"/><circle cx="71" cy="12" r="3"/><circle cx="82" cy="11" r="3.5"/><circle cx="94" cy="22" r="2.5"/><circle cx="58" cy="22" r="2.5"/></g>`,
+pandan:`<g stroke="#EAD9B0" stroke-width="2.8" stroke-linecap="round" fill="none">${shreds}</g><path d="M70 20q-12-14 4-18 6 9-4 18z" fill="#4FA23C"/>`,
+blue:blue,
+oreo:`<g transform="rotate(-12 48 16)"><rect x="34" y="9" width="28" height="13" rx="6.5" fill="#2B2B30"/><rect x="36" y="14" width="24" height="3" fill="#fff"/></g><g transform="rotate(10 96 14)"><rect x="82" y="7" width="28" height="13" rx="6.5" fill="#2B2B30"/><rect x="84" y="12" width="24" height="3" fill="#fff"/></g><g fill="#2B2B30"><circle cx="70" cy="21" r="3"/><circle cx="76" cy="18" r="2.4"/><circle cx="64" cy="19" r="2"/><circle cx="120" cy="21" r="2.6"/><circle cx="26" cy="21" r="2.4"/></g>`,
+lemon:lm(50,12)+lm(110,12)+`<path d="M74 22q-10-12 4-17 5 8-4 17z" fill="#3E9B4F"/>`,
+caramel:bis(-18,52,14)+bis(14,108,14)+`<path d="M62 24q6-9 12 0t12 0" stroke="#8A4B12" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="70" cy="18" r="1.3"/><circle cx="80" cy="16" r="1.3"/><circle cx="76" cy="21" r="1.3"/></g>`
+};
+const flower=(x,y)=>`<g transform="translate(${x} ${y})" fill="#fff" stroke="#B9CC8A" stroke-width=".7">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-5" rx="2.8" ry="4.5" transform="rotate(${a})"/>`).join('')}<circle r="2.2" fill="#F7C948" stroke="none"/></g>`;
+const G={
+lime:`<g transform="translate(92 36)"><circle r="14" fill="#6FAE3E"/><circle r="11" fill="#FFC857"/><path d="M0-10V10M-10 0H10M-7-7L7 7M7-7L-7 7" stroke="#fff" stroke-width="1.6" opacity=".8"/></g>`,
+flower:flower(46,57)+flower(70,60)+flower(58,52),
+mango:`<g transform="translate(92 32) rotate(15)"><rect x="-11" y="-8" width="22" height="16" rx="4" fill="#FFB020"/><rect x="-7" y="-5" width="9" height="3" rx="1.5" fill="#fff" opacity=".45"/></g><path d="M80 38q-5-11 5-15 2 9-5 15z" fill="#3E9B4F"/>`,
+berry:sb(90,22,.75),
+coco:`<g stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M40 66q6-7 12 0"/><path d="M62 80q6-7 12 0"/><path d="M44 96q6-7 12 0"/><path d="M68 100q6-7 12 0"/><path d="M52 112q6-7 12 0"/></g>`
+};
+const P='M24 40H96L86 124Q85 132 77 132H43Q35 132 34 124Z';
+const drink=(d,id)=>{
+  const bands=d.l.map(([y,c],k)=>`<rect x="20" y="${y}" width="80" height="${(d.l[k+1]?d.l[k+1][0]:140)-y}" fill="${c}"/>`).join('');
+  const ice=d.i?`<g fill="#fff" opacity=".55"><rect x="36" y="58" width="18" height="18" rx="4" transform="rotate(-10 45 67)"/><rect x="62" y="68" width="18" height="18" rx="4" transform="rotate(12 71 77)"/><rect x="46" y="88" width="16" height="16" rx="4" transform="rotate(8 54 96)"/></g>`:'';
+  const pe=d.p?[[42,122],[54,123],[66,122],[78,123],[48,112],[60,112],[72,112],[54,102],[66,102]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${d.p}"/><circle cx="${x-1.5}" cy="${y-1.8}" r="1.4" fill="#fff" opacity=".4"/>`).join(''):'';
+  const st=d.st?`<path d="M31 66q6 14 0 30M46 58q-5 18 3 44M74 60q6 20-2 42M89 64q-6 14-1 28" stroke="#7A4420" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".85"/>`:'';
+  return `<svg viewBox="0 0 120 140" aria-hidden="true"><defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs>
+<g clip-path="url(#${id})">${bands}${st}${ice}${pe}</g>
+<rect x="60" y="-8" width="${d.p?9:7}" height="104" rx="3" fill="${d.s}" transform="rotate(9 64 40)"/>
+${d.g?(G[d.g]||''):''}<path d="M22 40q38-26 76 0z" fill="#fff" opacity=".8" stroke="#0002"/><rect x="20" y="38" width="80" height="6" rx="3" fill="#fff" stroke="#0002"/>
+<path d="${P}" fill="none" stroke="#7a6a8a" stroke-opacity=".55" stroke-width="2"/><path d="M31 56l4 52" stroke="#fff" stroke-width="4" opacity=".5" stroke-linecap="round"/></svg>`;
+};
+const shade=(h,a)=>'#'+[1,3,5].map(i=>{let v=parseInt(h.substr(i,2),16);v=Math.round(a<0?v*(1+a):v+(255-v)*a);return v.toString(16).padStart(2,'0')}).join('');
+const hue=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);if(!d)return 280;const k=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return Math.round((k*60+360)%360)};
+
+/* ---------- default menu data with real photography + procedural SVG fallbacks ---------- */
+const DEFAULT=[
+ {t:'cake',n:'Ube Dream Cake',d:'Soft ube chiffon with halaya filling and cream cheese frosting.',p:650,u:'8-inch',h:270,g:'Bestseller',img:'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80',c:{s:'#A47BD6',c:'#F3E9FF',f:'#D9C2FA',t:'ube'}},
+ {t:'cake',n:'Strawberry Shortcake',d:'Vanilla sponge layered with whipped cream and fresh strawberries.',p:720,u:'8-inch',h:345,g:'Fresh',img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80',c:{s:'#F8E3B0',c:'#FFC6D5',f:'#FFF3F6',t:'straw'}},
+ {t:'cake',n:'Dark Chocolate Fudge',d:'Rich cocoa layers, glossy ganache and chocolate curls.',p:680,u:'8-inch',h:25,g:'Rich',img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80',c:{s:'#5A3220',c:'#9A6A48',f:'#2E1509',t:'choc'}},
+ {t:'cake',n:'Mango Chiffon',d:'Light chiffon, sweet Philippine mangoes and cloud-soft cream.',p:600,u:'8-inch',h:45,g:'Seasonal',img:'https://images.unsplash.com/photo-1519340333755-56e9c1d04579?auto=format&fit=crop&w=600&q=80',c:{s:'#FFD15C',c:'#FFF4CC',f:'#FFE58F',t:'mango'}},
+ {t:'cake',n:'Matcha Tiramisu',d:'Layers of matcha cream and tender sponge, dusted with matcha.',p:750,u:'8-inch',h:110,g:'New',img:'https://images.unsplash.com/photo-1536599424071-0b215a388ba7?auto=format&fit=crop&w=600&q=80',c:{s:'#9DBE5B',c:'#F4F7E6',f:'#6F9A3E',t:'matcha'}},
+ {t:'cake',n:'Red Velvet',d:'Velvety red crumb with tangy cream cheese frosting.',p:700,u:'8-inch',h:350,g:'Classic',img:'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80',c:{s:'#BE1E3C',c:'#FFF6F0',f:'#FFFFFF',t:'red'}},
+ {t:'cake',n:'Buko Pandan Cake',d:'Pandan chiffon, young coconut and toasted coconut shreds.',p:640,u:'8-inch',h:110,g:'Filipino fave',img:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80',c:{s:'#9BD27C',c:'#F6FFF0',f:'#B9E3A1',t:'pandan'}},
+ {t:'cake',n:'Blueberry Cheesecake',d:'Creamy cheesecake layers under a blueberry glaze and fresh berries.',p:690,u:'8-inch',h:230,g:'Creamy',img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80',c:{s:'#F4E4C1',c:'#FFF8EE',f:'#5560C8',t:'blue'}},
+ {t:'cake',n:'Cookies and Cream',d:'Dark cocoa sponge, vanilla cream and crushed chocolate cookies.',p:690,u:'8-inch',h:210,g:'Crunchy',img:'https://images.unsplash.com/photo-1626803775151-61d756612f97?auto=format&fit=crop&w=600&q=80',c:{s:'#3A3A42',c:'#FFFFFF',f:'#F4F4F4',t:'oreo'}},
+ {t:'cake',n:'Lemon Chiffon',d:'Bright lemon sponge with zesty cream and lemon slices.',p:620,u:'8-inch',h:58,g:'Zesty',img:'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=600&q=80',c:{s:'#FFE66D',c:'#FFFBE0',f:'#FFF6B0',t:'lemon'}},
+ {t:'cake',n:'Salted Caramel',d:'Caramel sponge, silky caramel drizzle and crunchy biscuits.',p:710,u:'8-inch',h:32,g:'Sweet and salty',img:'https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=600&q=80',c:{s:'#E8B86B',c:'#FFF0D6',f:'#B8691F',t:'caramel'}},
+ {t:'drink',n:'Brown Sugar Boba',d:'Warm brown sugar pearls, fresh milk and a caramel swirl.',p:140,u:'16 oz',h:30,g:'Bestseller',img:'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=600&q=80',d2:{l:[[52,'#F6E9D8']],p:'#2A1810',st:1,s:'#E85D8E'}},
+ {t:'drink',n:'Iced Spanish Latte',d:'Double espresso, sweet condensed milk, lots of ice.',p:150,u:'16 oz',h:28,g:'Coffee',img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#6B3E26'],[78,'#F1E2CB'],[108,'#C98B3E']],i:1,s:'#3E9B8F'}},
+ {t:'drink',n:'Jasmine Green Tea',d:'Fragrant jasmine leaves, brewed light. Hot or iced.',p:110,u:'16 oz',h:100,g:'Tea',img:'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#E3EBA2']],i:1,g:'flower',s:'#7BB241'}},
+ {t:'drink',n:'Calamansi Juice',d:'Freshly squeezed calamansi with a little honey.',p:95,u:'16 oz',h:40,g:'Juice',img:'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#FFB02E'],[100,'#FF9A1F']],i:1,g:'lime',s:'#2FA36B'}},
+ {t:'drink',n:'Taro Milk Tea',d:'Creamy taro blended with black tea and chewy pearls.',p:135,u:'16 oz',h:275,g:'Boba',img:'https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#CBA9EA'],[96,'#A57FD0']],p:'#4B3B63',s:'#F28CB1'}},
+ {t:'drink',n:'Mango Smoothie',d:'Ripe mango blended with ice and a splash of milk.',p:130,u:'16 oz',h:50,g:'Juice',img:'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80',d2:{l:[[48,'#FFD36B'],[80,'#FFB627'],[112,'#FF9F1C']],g:'mango',s:'#E85D8E'}},
+ {t:'drink',n:'Matcha Latte',d:'Ceremonial-style matcha poured over cold fresh milk.',p:150,u:'16 oz',h:100,g:'Matcha',img:'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#7FA650'],[74,'#F4F1E4']],i:1,s:'#F2B8D0'}},
+ {t:'drink',n:'Strawberry Fruit Tea',d:'Fruity tea shaken with strawberry puree and ice.',p:125,u:'16 oz',h:350,g:'Fruity',img:'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#FF9DB0'],[96,'#E8416B']],i:1,g:'berry',s:'#2FA36B'}},
+ {t:'drink',n:'Wintermelon Milk Tea',d:'Caramel-sweet wintermelon with creamy milk and pearls.',p:135,u:'16 oz',h:35,g:'Boba',img:'https://images.unsplash.com/photo-1525803377221-4f6ccdaa5133?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#E3B77D'],[100,'#C98B4A']],p:'#2A1810',s:'#7BB241'}},
+ {t:'drink',n:'Iced Americano',d:'Two shots of espresso over ice. Bold and clean.',p:120,u:'16 oz',h:25,g:'Coffee',img:'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#3B2216'],[100,'#2A170E']],i:1,s:'#E85D8E'}},
+ {t:'drink',n:'Buko Juice',d:'Fresh young coconut water with tender coconut strips.',p:90,u:'16 oz',h:140,g:'Fresh',img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80',d2:{l:[[50,'#E6F1DB']],g:'coco',s:'#7BB241'}}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const peso=n=>'₱'+Number(n||0).toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+const ls={
+  get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+};
+
+/* ---------- reactive state & Firestore real-time sync ---------- */
+let menu = DEFAULT.map((item, idx) => ({ id: 'default-' + idx, ...item }));
+let allOrders = [];
+let unlocked = false;
+let currentOwnerEmail = '';
+let seeding = false;
+
+async function seedDefaultMenu() {
+  if (seeding) return;
+  seeding = true;
+  try {
+    const batch = writeBatch(db);
+    DEFAULT.forEach((item, idx) => {
+      const docRef = doc(collection(db, 'menu'));
+      batch.set(docRef, { ...item, sortOrder: idx });
+    });
+    await batch.commit();
+    toast('Default menu synced to database!');
+  } catch (err) {
+    console.error('Seed error:', err);
+  } finally {
+    seeding = false;
+  }
+}
+
+// 1. Live Firestore Menu Listener
+onSnapshot(collection(db, 'menu'), (snap) => {
+  if (snap.empty) {
+    // Show default menu locally until owner logs in and seeds Firestore
+    menu = DEFAULT.map((item, idx) => ({ id: 'default-' + idx, ...item }));
+    if (unlocked) seedDefaultMenu();
+  } else {
+    menu = snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+  }
+  renderMenu();
+  renderCart();
+  if (unlocked) renderList();
+}, (err) => {
+  console.warn('Firestore menu read notice:', err.code);
+  renderMenu();
+});
+
+// 2. Firebase Authentication State Listener
+let unsubOrders = null;
+onAuthStateChanged(auth, (user) => {
+  unlocked = !!user;
+  currentOwnerEmail = user ? user.email : '';
+  renderManager();
+
+  if (unlocked) {
+    // Seed Firestore menu if empty on first owner sign-in
+    getDocs(collection(db, 'menu')).then(snap => {
+      if (snap.empty) seedDefaultMenu();
+    }).catch(() => {});
+
+    // Subscribe to live incoming orders
+    if (unsubOrders) unsubOrders();
+    unsubOrders = onSnapshot(collection(db, 'orders'), (snap) => {
+      allOrders = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      renderAdminOrders();
+    }, (err) => {
+      console.error('Orders sync error:', err);
+      toast('Error loading customer orders');
+    });
+  } else if (unsubOrders) {
+    unsubOrders();
+    unsubOrders = null;
+  }
+});
+
+/* ---------- views ---------- */
+const views=['home','checkout','ticketView','history','manager'];
+function show(v){
+  closeDrawer();closeNav();
+  views.forEach(x=>{const e=document.getElementById(x);e.hidden=x!==v;e.classList.remove('show')});
+  const e=document.getElementById(v);void e.offsetWidth;e.classList.add('show');window.scrollTo(0,0);
+  if(v==='checkout')renderCart();
+  if(v==='history')renderHistory();
+  if(v==='manager')renderManager();
+}
+
+/* ---------- menu rendering with photos + automatic SVG fallback ---------- */
+const grid=$('#grid');let filter='all';
+
+function svgOf(i, idx = 0) {
+  if (i.c) return cake(i.c);
+  if (i.d2) return drink(i.d2, 'cp' + idx + '-' + Math.random().toString(36).slice(2, 6));
+  return cake({s:'#D9A066',c:'#FFF3E0',f:'#FFE3EC',t:''});
+}
+
+window.handleImgErr = function(imgEl) {
+  const wrap = imgEl.parentElement;
+  if (!wrap) return;
+  const idx = Number(wrap.dataset.idx || 0);
+  const item = menu[idx];
+  wrap.innerHTML = item ? svgOf(item, idx) : '';
+};
+
+function artOf(i, idx) {
+  if (i.img) {
+    return `<img src="${esc(i.img)}" alt="${esc(i.n)}" loading="lazy" onerror="window.handleImgErr(this)">`;
+  }
+  return svgOf(i, idx);
+}
+
+function renderMenu(){
+  const l=menu.filter(i=>filter==='all'||i.t===filter);
+  grid.innerHTML=l.length?l.map((i,k)=>{
+    const realIdx = menu.indexOf(i);
+    return `<article class="card" style="--i:${k}">
+    <div class="pic" style="--h:${i.h||280}" data-idx="${realIdx}">${artOf(i, realIdx)}</div>
+    <h3>${esc(i.n)}</h3><p>${esc(i.d)}</p>
+    <div class="row"><span class="price">${peso(i.p)} <small>${esc(i.u)}</small></span><span class="tag">${esc(i.g)}</span></div>
+    <button class="btn add" data-n="${esc(i.n)}">Add to order</button></article>`;
+  }).join(''):`<p class="empty">Nothing here yet.</p>`;
+}
+renderMenu();
+
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));filter=b.dataset.f;renderMenu();
+}));
+const rs=['Fresh cakes','Boba','Iced coffee','Matcha','Ube','Calamansi','Strawberry','Taro'].map(w=>`<span>${w} ✦</span>`).join('');
+$('#rib').innerHTML=rs+rs+rs+rs;
+
+/* ---------- cart ---------- */
+const cart={};
+const find=n=>menu.find(i=>i.n===n);
+const lines=()=>Object.entries(cart).map(([n,q])=>({i:find(n),q})).filter(l=>l.i);
+const count=()=>lines().reduce((a,l)=>a+l.q,0);
+const total=()=>lines().reduce((a,l)=>a+l.i.p*l.q,0);
+function change(n,d){cart[n]=(cart[n]||0)+d;if(cart[n]<=0)delete cart[n];renderCart()}
+function renderCart(bump){
+  const c=count(),bd=$('#bd');
+  bd.hidden=!c;bd.textContent=c;
+  if(bump){bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump')}
+  $('#dl').innerHTML=c?lines().map(({i,q})=>`<div class="ln"><div><b>${esc(i.n)}</b><small>${peso(i.p)} each</small></div>
+    <div class="q"><button data-n="${esc(i.n)}" data-d="-1" aria-label="Remove one ${esc(i.n)}">−</button><span>${q}</span><button data-n="${esc(i.n)}" data-d="1" aria-label="Add one ${esc(i.n)}">+</button></div></div>`).join(''):`<p class="empty">Your order is empty. Add a cake or a drink from the menu.</p>`;
+  $('#dt').textContent=peso(total());$('#dgo').disabled=!c;
+  $('#sum').innerHTML=c?lines().map(({i,q})=>`<div class="row ln"><span>${q} × ${esc(i.n)}</span><b>${peso(i.p*q)}</b></div>`).join('')+`<div class="tot"><span>Total</span><span>${peso(total())}</span></div>`:`<p class="empty">Your order is empty.</p>`;
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.add');if(!b)return;
+  change(b.dataset.n,1);renderCart(true);toast(b.dataset.n+' added');
+  b.classList.add('done');b.textContent='Added ✓';setTimeout(()=>{b.classList.remove('done');b.textContent='Add to order'},1100);
+});
+$('#dl').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)change(b.dataset.n,+b.dataset.d)});
+function openDrawer(){renderCart();$('#drawer').classList.add('open');$('#ov').classList.add('open')}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#ov').classList.remove('open')}
+$('#cartb').addEventListener('click',openDrawer);$('#heroCart').addEventListener('click',openDrawer);
+$('#dx').addEventListener('click',closeDrawer);$('#ov').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+$('#dgo').addEventListener('click',()=>show('checkout'));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.go;if(v!=='home'||b.tagName==='BUTTON'||$('#home').hidden)show(v)}));
+
+/* ---------- checkout, ticket, customer history ---------- */
+const phone=$('#phone');
+phone.addEventListener('input',()=>phone.setCustomValidity(phone.value.replace(/\D/g,'').length>=7?'':'Enter a valid phone number'));
+let order=null;
+const getOrders=()=>ls.get('cb-orders',[]);
+
+function ticketText(o){
+  return ['CRUMB & BREW - ORDER TICKET','Order no: '+o.no,'Date: '+o.date,'','Name: '+o.name,'Phone: '+o.phone,'Address: '+o.addr]
+   .concat(o.notes?['Notes: '+o.notes]:[],['','ORDER'],o.lines.map(l=>`${l.q} x ${l.n} (${l.u}) - ${peso(l.p*l.q)}`),['','TOTAL: '+peso(o.total),'Payment: Cash on delivery']).join('\n');
+}
+
+function showTicket(o, returnView = 'home'){
+  order=o;
+  const st = o.status || 'pending';
+  $('#tk').innerHTML=`<h3>Crumb &amp; Brew</h3><p class="no">Order ticket ${esc(o.no)} <span class="pill pill-${esc(st)}">${esc(st)}</span><br>${esc(o.date)}</p><hr>
+   <dl><dt>Name</dt><dd>${esc(o.name)}</dd><dt>Phone</dt><dd>${esc(o.phone)}</dd><dt>Address</dt><dd>${esc(o.addr).replace(/\n/g,'<br>')}</dd>${o.notes?`<dt>Notes</dt><dd>${esc(o.notes).replace(/\n/g,'<br>')}</dd>`:''}</dl><hr>
+   ${o.lines.map(l=>`<div class="it"><span>${l.q} × ${esc(l.n)}</span><span>${peso(l.p*l.q)}</span></div>`).join('')}<hr>
+   <div class="gt"><span>Total</span><span>${peso(o.total)}</span></div><p class="fn">Cash on delivery</p>`;
+  $('#tth').textContent = returnView === 'home' ? 'Your ticket is ready' : 'Order ticket';
+  const b=$('#tback');
+  b.dataset.go = returnView;
+  b.textContent = returnView === 'manager' ? '← Back to web manager' : (returnView === 'history' ? '← Back to my orders' : '← Back to menu');
+  $('#again').hidden = returnView !== 'home';
+  show('ticketView');
+}
+
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!count()) return toast('Add something to your order first');
+  const btn = $('#submitOrderBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving order...';
+
+  try {
+    const fd = new FormData(e.target), d = new Date();
+    const o = {
+      no: `CB-${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${Math.floor(1000+Math.random()*9000)}`,
+      date: d.toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'}),
+      createdAt: d.toISOString(),
+      name: fd.get('name').trim(),
+      phone: fd.get('phone').trim(),
+      addr: fd.get('addr').trim(),
+      notes: fd.get('notes').trim(),
+      lines: lines().map(({i,q})=>({n:i.n,q,p:i.p,u:i.u})),
+      total: total(),
+      status: 'pending'
+    };
+
+    const docRef = await addDoc(collection(db, 'orders'), o);
+    o.id = docRef.id;
+
+    ls.set('cb-orders', [o, ...getOrders()].slice(0, 30));
+    Object.keys(cart).forEach(k=>delete cart[k]);
+    e.target.reset();
+    renderCart();
+    toast('Order sent to database!');
+    showTicket(o, 'home');
+  } catch (err) {
+    console.error('Order submit error:', err);
+    toast('Could not save order to database. Check your connection.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Create my ticket';
+  }
+});
+
+function renderHistory(){
+  const os=getOrders();
+  $('#hl').innerHTML=os.length?os.map((o,k)=>{
+    const live = allOrders.find(ao => ao.no === o.no);
+    const st = (live && live.status) || o.status || 'pending';
+    return `<div class="panel ho" style="--i:${k}"><div><b>${esc(o.no)}</b><span class="pill pill-${esc(st)}">${esc(st)}</span><small>${esc(o.date)}, ${o.lines.reduce((a,l)=>a+l.q,0)} items</small></div><div class="row"><b>${peso(o.total)}</b><button class="btn sm" data-no="${esc(o.no)}">View ticket</button></div></div>`;
+  }).join(''):`<p class="empty">No orders yet. Your past orders will show up here.</p>`;
+  $('#clearh').hidden=!os.length;
+}
+
+$('#hl').addEventListener('click',e=>{
+  const b=e.target.closest('[data-no]');if(!b)return;
+  const o=getOrders().find(x=>x.no===b.dataset.no);
+  if(o){
+    const live = allOrders.find(ao => ao.no === o.no);
+    showTicket(live || o, 'history');
+  }
+});
+
+let ct;
+function twoTap(b,label,fn){if(b.dataset.arm){clearTimeout(ct);b.dataset.arm='';fn();return}b.dataset.arm='1';b.dataset.l=b.textContent;b.textContent=label;b.classList.add('danger');ct=setTimeout(()=>{b.dataset.arm='';b.textContent=b.dataset.l;b.classList.remove('danger')},3000)}
+$('#clearh').addEventListener('click',e=>twoTap(e.currentTarget,'Tap again to clear',()=>{ls.set('cb-orders',[]);renderHistory();toast('History cleared')}));
+
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){
+    const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}
+}
+$('#copy').addEventListener('click',async()=>toast(await copyText(ticketText(order))?'Ticket copied. Paste it in Messenger.':'Couldn’t copy. Take a screenshot instead.'));
+if(MESSENGER_URL){const m=$('#msg');m.href=MESSENGER_URL;m.hidden=false}
+$('#again').addEventListener('click',()=>show('home'));
+
+/* ---------- web manager (Firebase Auth, Menu Manager & Incoming Orders) ---------- */
+function renderManager(){
+  $('#gf').hidden = unlocked;
+  $('#mpanel').hidden = !unlocked;
+  if(unlocked){
+    $('#ownerLabel').textContent = `Signed in as ${currentOwnerEmail} — edits sync live for everyone.`;
+    renderList();
+    renderAdminOrders();
+  }
+}
+
+$('#gf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const em = $('#em').value.trim();
+  const pk = $('#pk').value;
+  const btn = $('#loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+
+  try {
+    await signInWithEmailAndPassword(auth, em, pk);
+    $('#pk').value = '';
+    toast('Welcome back!');
+  } catch (err) {
+    console.error('Firebase auth error:', err.code, err.message);
+    if (err.code === 'auth/unauthorized-domain') {
+      toast('Add this domain in Firebase Console → Authentication → Settings → Authorized domains');
+    } else if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+      toast('Wrong owner email or password');
+    } else {
+      toast('Sign-in error: ' + (err.code || 'Check credentials'));
+    }
+    const f = $('#gf');
+    f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Unlock';
+  }
+});
+
+$('#lock').addEventListener('click', async () => {
+  await signOut(auth);
+  show('home');
+  toast('Signed out');
+});
+
+// Manager sub-tabs
+const tabMenu = $('#tabMenu'), tabOrders = $('#tabOrders');
+tabMenu.addEventListener('click', () => {
+  tabMenu.setAttribute('aria-pressed', 'true');
+  tabOrders.setAttribute('aria-pressed', 'false');
+  $('#secMenu').hidden = false;
+  $('#secOrders').hidden = true;
+});
+tabOrders.addEventListener('click', () => {
+  tabOrders.setAttribute('aria-pressed', 'true');
+  tabMenu.setAttribute('aria-pressed', 'false');
+  $('#secOrders').hidden = false;
+  $('#secMenu').hidden = true;
+});
+
+// Render live Current Menu list with inline name, photo URL, price & delete
+function renderList(){
+  $('#ml').innerHTML=menu.map((i, idx)=>`<div class="mrow">
+    <div class="mrow-thumb" data-idx="${idx}">${artOf(i, idx)}</div>
+    <div class="mrow-fields">
+      <input type="text" value="${esc(i.n)}" data-name-id="${esc(i.id)}" aria-label="Rename ${esc(i.n)}">
+      <input type="url" value="${esc(i.img||'')}" placeholder="Photo URL (https://...)" data-img-id="${esc(i.id)}" aria-label="Photo URL for ${esc(i.n)}">
+    </div>
+    <div class="mrow-controls">
+      <input type="number" min="0" value="${i.p}" data-price-id="${esc(i.id)}" aria-label="Price for ${esc(i.n)}">
+      <button class="btn sm ghost" type="button" data-rm-id="${esc(i.id)}" data-n="${esc(i.n)}">Remove</button>
+    </div>
+  </div>`).join('');
+}
+
+$('#ml').addEventListener('change', async e => {
+  const nameInput = e.target.closest('input[data-name-id]');
+  const priceInput = e.target.closest('input[data-price-id]');
+  const imgInput = e.target.closest('input[data-img-id]');
+
+  try {
+    if (nameInput) {
+      const newName = nameInput.value.trim();
+      if (!newName) return;
+      await updateDoc(doc(db, 'menu', nameInput.dataset.nameId), { n: newName });
+      toast('Renamed to ' + newName);
+    }
+    if (priceInput) {
+      const newPrice = Math.max(0, Math.round(+priceInput.value || 0));
+      priceInput.value = newPrice;
+      await updateDoc(doc(db, 'menu', priceInput.dataset.priceId), { p: newPrice });
+      toast('Price updated');
+    }
+    if (imgInput) {
+      await updateDoc(doc(db, 'menu', imgInput.dataset.imgId), { img: imgInput.value.trim() });
+      toast('Photo updated');
+    }
+  } catch (err) {
+    console.error('Update error:', err);
+    toast('Could not save change to database');
+  }
+});
+
+$('#ml').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm-id]');
+  if (!b) return;
+  twoTap(b, 'Tap again', async () => {
+    const id = b.dataset.rmId;
+    const name = b.dataset.n;
+    try {
+      await deleteDoc(doc(db, 'menu', id));
+      delete cart[name];
+      renderCart();
+      toast(name + ' removed');
+    } catch (err) {
+      console.error('Delete error:', err);
+      toast('Could not remove item');
+    }
+  });
+});
+
+// Render live Incoming Orders list
+function renderAdminOrders() {
+  $('#ordCount').textContent = allOrders.length;
+  const list = $('#adminOrdersList');
+  if (!allOrders.length) {
+    list.innerHTML = `<p class="empty">No customer orders yet. Orders placed on the website will appear here automatically.</p>`;
+    return;
+  }
+  list.innerHTML = allOrders.map(o => {
+    const st = o.status || 'pending';
+    return `<div class="ord-card">
+      <div class="ord-top">
+        <div>
+          <b>${esc(o.no)}</b> <span class="pill pill-${esc(st)}">${esc(st)}</span>
+          <div style="font-size:.85rem;color:var(--muted)">${esc(o.date)}</div>
+        </div>
+        <b style="font-size:1.15rem">${peso(o.total)}</b>
+      </div>
+      <div style="font-size:.92rem">
+        <b>${esc(o.name)}</b> • <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br>
+        <span style="color:var(--muted)">${esc(o.addr)}</span>
+        ${o.notes ? `<br><em style="color:var(--accent)">Note: ${esc(o.notes)}</em>` : ''}
+      </div>
+      <div class="ord-items">
+        ${(o.lines || []).map(l => `<div>${l.q} × ${esc(l.n)} (${peso(l.p * l.q)})</div>`).join('')}
+      </div>
+      <div class="ord-actions">
+        <label style="margin:0;display:flex;align-items:center;gap:.5rem;font-size:.9rem">
+          Status:
+          <select data-ord-id="${esc(o.id)}" data-ord-no="${esc(o.no)}">
+            <option value="pending" ${st==='pending'?'selected':''}>Pending</option>
+            <option value="confirmed" ${st==='confirmed'?'selected':''}>Confirmed</option>
+            <option value="delivering" ${st==='delivering'?'selected':''}>Out for Delivery</option>
+            <option value="completed" ${st==='completed'?'selected':''}>Completed</option>
+          </select>
+        </label>
+        <button type="button" class="btn sm ghost" data-view-ord="${esc(o.no)}">View Ticket</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+$('#adminOrdersList').addEventListener('change', async e => {
+  const sel = e.target.closest('select[data-ord-id]');
+  if (!sel) return;
+  try {
+    await updateDoc(doc(db, 'orders', sel.dataset.ordId), { status: sel.value });
+    toast(`Order ${sel.dataset.ordNo} marked ${sel.value}`);
+  } catch (err) {
+    console.error('Status update error:', err);
+    toast('Could not update order status');
+  }
+});
+
+$('#adminOrdersList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-view-ord]');
+  if (!btn) return;
+  const o = allOrders.find(x => x.no === btn.dataset.viewOrd);
+  if (o) showTicket(o, 'manager');
+});
+
+// Add new cake/drink form
+const ty=$('#ty');
+ty.addEventListener('change',()=>{$('#fc').hidden=ty.value!=='cake';$('#fd').hidden=ty.value==='cake'});
+
+let pendingBlob = null;
+let pendingDataUrl = null;
+$('#ph').addEventListener('change', e => {
+  const f = e.target.files[0];
+  pendingBlob = null;
+  pendingDataUrl = null;
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 560 / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * k);
+      c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      pendingDataUrl = c.toDataURL('image/jpeg', 0.8);
+      c.toBlob(blob => { pendingBlob = blob; }, 'image/jpeg', 0.8);
+      toast('Photo ready');
+    };
+    im.onerror = () => toast('That file isn’t an image');
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+});
+
+$('#af').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target), t = fd.get('type'), n = fd.get('n').trim();
+  if (menu.some(i => i.n.toLowerCase() === n.toLowerCase())) {
+    return toast('That name is already on the menu');
+  }
+
+  const btn = $('#addBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  try {
+    let finalImg = (fd.get('imgUrl') || '').trim();
+
+    if (pendingBlob) {
+      try {
+        const sRef = ref(storage, `menu/${Date.now()}-${n.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.jpg`);
+        await uploadBytes(sRef, pendingBlob);
+        finalImg = await getDownloadURL(sRef);
+      } catch (storageErr) {
+        // Fallback to compressed JPEG dataURL if Firebase Storage rules aren't enabled yet
+        if (pendingDataUrl && pendingDataUrl.length < 700000) {
+          finalImg = pendingDataUrl;
+        }
+      }
+    }
+
+    const it = {
+      t,
+      n,
+      d: fd.get('d').trim() || 'Freshly made.',
+      p: Math.max(0, Math.round(+fd.get('p') || 0)),
+      u: fd.get('u').trim() || (t === 'cake' ? '8-inch' : '16 oz'),
+      g: fd.get('g').trim() || 'New',
+      sortOrder: menu.length
+    };
+    if (finalImg) it.img = finalImg;
+
+    if (t === 'cake') {
+      const s = fd.get('cs');
+      it.h = hue(s);
+      it.c = { s, c: shade(s, .75), f: fd.get('cf'), t: fd.get('ct') };
+    } else {
+      const col = fd.get('dc');
+      it.h = hue(col);
+      it.d2 = { l: [[50, col], [96, shade(col, -.15)]], p: fd.get('pearl') ? '#2A1810' : '', i: fd.get('ice') ? 1 : 0, g: fd.get('dg'), s: '#E85D8E' };
+    }
+
+    await addDoc(collection(db, 'menu'), it);
+    pendingBlob = null;
+    pendingDataUrl = null;
+    e.target.reset();
+    ty.dispatchEvent(new Event('change'));
+    toast(n + ' added to the live menu!');
+  } catch (err) {
+    console.error('Add item error:', err);
+    toast('Failed to add item to database');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Add to menu';
+  }
+});
+
+$('#rs').addEventListener('click', e => twoTap(e.currentTarget, 'Tap again to reset', async () => {
+  try {
+    const snap = await getDocs(collection(db, 'menu'));
+    const batch = writeBatch(db);
+    snap.docs.forEach(d => batch.delete(d.ref));
+    DEFAULT.forEach((item, idx) => {
+      const ref = doc(collection(db, 'menu'));
+      batch.set(ref, { ...item, sortOrder: idx });
+    });
+    await batch.commit();
+    toast('Menu reset to defaults');
+  } catch (err) {
+    console.error('Reset error:', err);
+    toast('Could not reset menu');
+  }
+}));
+
+/* ---------- theme, nav ---------- */
+const root=document.documentElement,sw=$('#sw');
+function setTheme(t,save){root.setAttribute('data-theme',t);sw.setAttribute('aria-checked',t==='dark');$('#knob').textContent=t==='dark'?'🌙':'☀️';if(save)ls.set('cb-theme',t)}
+const savedTheme=ls.get('cb-theme',null);
+setTheme(savedTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),false);
+sw.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',true));
+const nav=$('#nav'),bg=$('#burger');
+function closeNav(){nav.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.textContent='☰'}
+bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.textContent=o?'✕':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeNav));
+$('#yr').textContent=new Date().getFullYear();
+renderCart();
+</script>
+</body>
+</html>
